@@ -1,0 +1,88 @@
+/* Rowcast: the same ecru, ink and coral as the app. The color comes from the yarn. */
+@font-face { font-family: "Schibsted Grotesk"; src: url("fonts/SchibstedGrotesk-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("fonts/SchibstedGrotesk-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("fonts/DMMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+:root {
+  --ecru: #F4EEE3;
+  --surface: #FFFBF5;
+  --ink: #141B33;
+  --ink-soft: #5A5E6E;
+  --hairline: #E3D9C8;
+  --accent: #C4391F;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ecru: #10162A;
+    --surface: #1B2238;
+    --ink: #F4EEE3;
+    --ink-soft: #A4A9BA;
+    --hairline: #2C3452;
+    --accent: #F2694F;
+  }
+}
+@media (prefers-contrast: more) {
+  :root { --ink-soft: #3A3F52; --hairline: #B5A994; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --ink-soft: #CFD2DC; --hairline: #4F587C; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ecru);
+  color: var(--ink);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+body::before {
+  /* The eight rows of the Classic palette, from Polar to Ember, as at the top of a blanket. */
+  content: "";
+  display: block;
+  height: 32px;
+  background: linear-gradient(to bottom,
+    #1A2B63 0 4px, #2D5BC0 4px 8px, #77A8EE 8px 12px, #9FD6C2 12px 16px,
+    #F6C64F 16px 20px, #F78F45 20px 24px, #EA4F37 24px 28px, #B8324A 28px 32px);
+}
+main { max-width: 680px; margin: 0 auto; padding: 40px 24px 64px; }
+.brand { display: inline-block; line-height: 0; }
+.brand img { height: 30px; width: auto; }
+h1, h2, summary { font-family: "Schibsted Grotesk", -apple-system, system-ui, sans-serif; font-weight: 700; }
+h1 { font-size: 40px; font-weight: 800; line-height: 1.1; margin: 4px 0 16px; letter-spacing: -0.02em; }
+h2 { font-size: 24px; margin: 48px 0 12px; letter-spacing: -0.01em; }
+h3 { font-size: 17px; margin: 28px 0 4px; }
+.eyebrow, .updated {
+  font-family: "DM Mono", ui-monospace, "SF Mono", monospace; font-weight: 500;
+  color: var(--ink-soft); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.eyebrow { margin: 20px 0 0; }
+.lead { font-size: 19px; }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+details {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  padding: 16px 20px;
+  margin: 10px 0;
+}
+summary { cursor: pointer; font-size: 18px; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; flex: none; color: var(--ink-soft); font-family: -apple-system, system-ui, sans-serif; font-weight: 400; }
+details[open] summary::after { content: "–"; }
+details p { margin: 10px 0 2px; color: var(--ink); }
+nav.languages { display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0 8px; }
+nav.languages a {
+  text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--hairline); background: var(--surface);
+}
+nav.languages a[aria-current="true"] { border-color: var(--ink); font-weight: 600; }
+article[lang] { display: none; }
+article h1 { margin-top: 24px; }
+article[lang].shown { display: block; }
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hairline); color: var(--ink-soft); font-size: 15px; }
+footer p { margin: 4px 0; }
+.home-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; }
+.home-links a {
+  text-decoration: none; font-family: "Schibsted Grotesk", -apple-system, system-ui, sans-serif; font-weight: 700;
+  padding: 14px 22px; border-radius: 999px; border: 1px solid var(--hairline); background: var(--surface);
+}
